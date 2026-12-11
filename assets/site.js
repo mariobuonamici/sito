@@ -216,7 +216,7 @@
 
     const ALBO = {
       num: '', esito: '2 primi premi, 1 secondo posto, 2 menzioni', ente: 'Enti pubblici e committenti privati',
-      luogo: 'Italia e Paesi Bassi', anno: '2008–2024', gruppo: '23 concorsi, come capogruppo o in raggruppamento', vinto: false,
+      luogo: 'Italia e Paesi Bassi', anno: '2008–2026', gruppo: '24 concorsi, come capogruppo o in raggruppamento', vinto: false,
       disegno: '', lab: { esito: 'Premi', ente: 'Banditi da', luogo: 'Luoghi', anno: 'Anni', gruppo: 'Totale' }
     };
     const STUDIO = {
