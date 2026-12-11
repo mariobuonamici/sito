@@ -761,3 +761,16 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 /* Ritratto tondo, centrato sul viso */
 .bio-foto { width: 140px; height: 140px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 @media (max-width: 1023px) { .bio-foto { width: 120px; height: 120px; } }
+
+/* Elenchi di concorsi e progetti: miniatura accanto al titolo */
+.albo-tabella th, .albo-tabella td { vertical-align: middle; }
+.albo-tabella th a { display: flex; align-items: center; gap: 16px; text-decoration-line: none; }
+.albo-tabella th a span { text-decoration-line: underline; text-decoration-color: var(--filo); text-underline-offset: 0.18em; }
+.albo-tabella th a:hover span { text-decoration-color: currentColor; }
+.albo-mini { flex: none; width: 72px; height: 48px; object-fit: cover; background: var(--filo-chiaro); }
+@media (min-width: 1024px) { .albo-tabella th, .albo-tabella td { padding-top: 8px; padding-bottom: 8px; } }
+@media (max-width: 1023px) {
+  .albo-tabella td:first-child { align-self: center; }
+  .albo-tabella th a { gap: 12px; }
+  .albo-mini { width: 60px; height: 40px; }
+}
