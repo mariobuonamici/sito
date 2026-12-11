@@ -657,14 +657,14 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .scena-velo {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(to top, rgba(12, 12, 12, 0.66) 0%, rgba(12, 12, 12, 0.34) 34%, rgba(12, 12, 12, 0) 62%),
-    linear-gradient(to right, rgba(12, 12, 12, 0.2) 0%, rgba(12, 12, 12, 0) 55%);
+    linear-gradient(to top, rgba(12, 12, 12, 0.5) 0%, rgba(12, 12, 12, 0.22) 34%, rgba(12, 12, 12, 0) 58%),
+    linear-gradient(to right, rgba(12, 12, 12, 0.1) 0%, rgba(12, 12, 12, 0) 50%);
 }
 .scena-contenuto {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 64px;
   padding: 120px var(--pad-home) clamp(24px, 4.5vh, 48px);
 }
-.scena-testo { display: flex; flex-direction: column; gap: 14px; max-width: 40em; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5); }
+.scena-testo { display: flex; flex-direction: column; gap: 14px; max-width: 40em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 14px rgba(0, 0, 0, 0.55); }
 .scena-etichetta { font-family: var(--font-tec); font-size: 15px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; }
 .scena-intro { font-family: var(--font-tit); font-size: clamp(26px, 2.6vw, 44px); line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance; max-width: 18em; }
 .scena-intro--breve { font-family: var(--font); font-size: clamp(16px, 1.15vw, 19px); line-height: 1.55; letter-spacing: 0; text-wrap: pretty; max-width: 36em; color: rgba(255, 255, 255, 0.9); }
@@ -695,7 +695,7 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
   .home-testata { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px var(--pad-home) 10px; }
   .pagina-home .nav-testata { gap: 14px; font-size: 13px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .scena { min-height: calc(100svh - 92px); }
-  .scena-velo { background: linear-gradient(to top, rgba(12, 12, 12, 0.74) 0%, rgba(12, 12, 12, 0.46) 50%, rgba(12, 12, 12, 0.05) 85%); }
+  .scena-velo { background: linear-gradient(to top, rgba(12, 12, 12, 0.6) 0%, rgba(12, 12, 12, 0.34) 50%, rgba(12, 12, 12, 0) 85%); }
   .scena-contenuto { grid-template-columns: 1fr; gap: 24px; padding-top: 160px; }
   .scena-intro { font-size: 25px; }
   .scena-intro--breve { font-size: 15px; }
