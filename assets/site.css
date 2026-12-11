@@ -774,3 +774,9 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
   .albo-tabella th a { gap: 12px; }
   .albo-mini { width: 60px; height: 40px; }
 }
+
+/* Frase d'apertura: va a capo solo tra le parti di senso, mai dentro "che dialogano con il contesto" */
+@media (min-width: 768px) {
+  .scena-intro:not(.scena-intro--breve) { max-width: 26em; text-wrap: wrap; }
+  .scena-intro:not(.scena-intro--breve) > span { white-space: nowrap; }
+}
