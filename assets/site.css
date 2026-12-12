@@ -782,3 +782,5 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 
 /* Telefono: sulle foto della home resta solo la frase d'apertura, il testo lungo e l'invito coprivano le immagini */
 @media (max-width: 767px) { .scena-intro--breve, .scena-invito { display: none; } }
+/* Telefono: velatura leggera solo nella parte bassa, dove sta il testo; il resto della foto resta pulito */
+@media (max-width: 767px) { .scena-velo { background: linear-gradient(to top, rgba(12, 12, 12, 0.42) 0%, rgba(12, 12, 12, 0.24) 30%, rgba(12, 12, 12, 0) 52%); } .scena-testo, .scena-didascalia { text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.6); } }
