@@ -99,7 +99,7 @@
     };
     const avvia = () => {
       clearInterval(timer);
-      if (!fermo && !sospeso) timer = setInterval(() => mostra(i + 1), 4000);
+      if (!fermo && !sospeso) timer = setInterval(() => mostra(i + 1), 3000);
     };
     const conto = document.querySelector('[data-conto]');
     const aggiornaConto = () => { if (conto) conto.textContent = String(i + 1); };
