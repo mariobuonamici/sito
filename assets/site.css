@@ -779,3 +779,6 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .scena-intro:not(.scena-intro--breve) { max-width: 26em; text-wrap: wrap; }
 .scena-intro:not(.scena-intro--breve) > span { white-space: nowrap; }
 @media (max-width: 359px) { .scena-intro:not(.scena-intro--breve) { font-size: 7vw; } }
+
+/* Telefono: sulle foto della home resta solo la frase d'apertura, il testo lungo e l'invito coprivano le immagini */
+@media (max-width: 767px) { .scena-intro--breve, .scena-invito { display: none; } }
