@@ -502,11 +502,11 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .indice-video .iv-anno { font-family: var(--font-tec); font-size: 13px; letter-spacing: 0.06em; opacity: 0.6; }
 .indice-video a[aria-current] { border-left-color: currentColor; }
 .indice-video a[aria-current] .iv-anno { opacity: 1; }
-/* Il video scelto dall'elenco lampeggia una volta */
+/* Il video scelto dall'elenco resta incorniciato e col titolo sottolineato */
 .video { scroll-margin: 90px 0; }
-.video.is-scelto .video-cornice { animation: video-scelto 1.6s ease-out; }
-@keyframes video-scelto { 0%, 40% { box-shadow: 0 0 0 4px #fff, 0 0 0 7px currentColor; } 100% { box-shadow: 0 0 0 4px rgba(255,255,255,0), 0 0 0 7px transparent; } }
-@media (prefers-reduced-motion: reduce) { .video.is-scelto .video-cornice { animation: none; outline: 3px solid currentColor; } }
+.video-cornice { transition: outline-color 300ms, outline-offset 300ms; outline: 3px solid transparent; outline-offset: 12px; }
+.video.is-scelto .video-cornice { outline-color: currentColor; outline-offset: 6px; }
+.video.is-scelto figcaption b { box-shadow: inset 0 -0.45em 0 rgba(20, 20, 20, 0.14); }
 .video { scroll-margin-top: 24px; }
 
 /* Home: una sola immagine che cambia lentamente */

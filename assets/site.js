@@ -161,8 +161,8 @@
       sceltoIl = Date.now();
       segnaVoce(fig.id);
       if (num) riscrivi(num, fig.dataset.n);
-      fig.classList.remove('is-scelto');
-      void fig.offsetWidth;
+      // La cornice resta sul video scelto finché non se ne sceglie un altro
+      document.querySelectorAll('.video.is-scelto').forEach((v) => v.classList.remove('is-scelto'));
       fig.classList.add('is-scelto');
     }));
     document.querySelectorAll('.video-play').forEach((b) => {
