@@ -490,7 +490,8 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .video figcaption b { display: block; color: var(--inchiostro); font-size: 16px; font-weight: 400; font-family: var(--font-tit); }
 .video-yt { font-family: var(--font-tec); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin-left: 6px; white-space: nowrap; }
 
-.colonna-indice { align-items: flex-start; justify-content: flex-start; }
+/* Se lo schermo è basso (tablet orizzontale) l'elenco scorre dentro il suo spazio invece di finire sotto il cartiglio */
+.colonna-indice { align-items: flex-start; justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .indice-anni { display: flex; flex-wrap: wrap; gap: 4px 14px; align-content: flex-start; width: 100%; }
 .indice-anni .c-lab { flex-basis: 100%; margin-bottom: 6px; }
 .indice-anni a { font-family: var(--font-tec); font-size: 18px; letter-spacing: 0.06em; text-decoration: none; padding: 2px 0; border-bottom: 1px solid transparent; }
