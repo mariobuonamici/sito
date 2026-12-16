@@ -136,10 +136,35 @@
   function archivio() {
     const num = cartiglio && cartiglio.querySelector('[data-campo="num"]');
     const blocchi = [...document.querySelectorAll('[data-n]')];
+    // Media: la voce dell'elenco laterale del video in vista resta evidenziata
+    const vociVideo = [...document.querySelectorAll('[data-vai-video]')];
+    const segnaVoce = (id) => vociVideo.forEach((a) => {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
     if (num && blocchi.length) {
       num.textContent = blocchi[0].dataset.n;
-      osserva(blocchi, (el) => riscrivi(num, el.dataset.n));
+      osserva(blocchi, (el) => {
+        // Subito dopo un clic sull'elenco vale il video scelto, non il vicino della stessa fila
+        if (Date.now() - sceltoIl < 1500) return;
+        riscrivi(num, el.dataset.n); segnaVoce(el.id);
+      });
     }
+    let sceltoIl = 0;
+    // Clic su una voce: la pagina scorre al video e la sua cornice lampeggia, così si vede quale si è scelto
+    vociVideo.forEach((a) => a.addEventListener('click', (e) => {
+      const fig = document.querySelector(a.getAttribute('href'));
+      if (!fig) return;
+      e.preventDefault();
+      fig.scrollIntoView({ behavior: ridotto.matches ? 'auto' : 'smooth', block: 'center' });
+      history.replaceState(null, '', a.getAttribute('href'));
+      sceltoIl = Date.now();
+      segnaVoce(fig.id);
+      if (num) riscrivi(num, fig.dataset.n);
+      fig.classList.remove('is-scelto');
+      void fig.offsetWidth;
+      fig.classList.add('is-scelto');
+    }));
     document.querySelectorAll('.video-play').forEach((b) => {
       b.addEventListener('click', () => {
         const id = b.dataset.video;

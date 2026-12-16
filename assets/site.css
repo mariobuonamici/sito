@@ -497,7 +497,16 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .indice-anni a { font-family: var(--font-tec); font-size: 18px; letter-spacing: 0.06em; text-decoration: none; padding: 2px 0; border-bottom: 1px solid transparent; }
 .indice-anni a:hover { border-bottom-color: currentColor; }
 .indice-video { flex-direction: column; flex-wrap: nowrap; gap: 0; }
-.indice-video a { font-family: var(--font); font-size: 14px; letter-spacing: 0; padding: 7px 0; border-bottom: 1px solid var(--filo-chiaro); }
+.indice-video a { font-family: var(--font); font-size: 14px; letter-spacing: 0; padding: 7px 0 7px 10px; border-bottom: 1px solid var(--filo-chiaro); border-left: 2px solid transparent; display: grid; grid-template-columns: 3.4em 1fr; gap: 8px; align-items: baseline; transition: border-color 200ms, color 200ms; }
+.indice-video a:hover { border-bottom-color: var(--filo-chiaro); color: var(--inchiostro, #111); }
+.indice-video .iv-anno { font-family: var(--font-tec); font-size: 13px; letter-spacing: 0.06em; opacity: 0.6; }
+.indice-video a[aria-current] { border-left-color: currentColor; }
+.indice-video a[aria-current] .iv-anno { opacity: 1; }
+/* Il video scelto dall'elenco lampeggia una volta */
+.video { scroll-margin: 90px 0; }
+.video.is-scelto .video-cornice { animation: video-scelto 1.6s ease-out; }
+@keyframes video-scelto { 0%, 40% { box-shadow: 0 0 0 4px #fff, 0 0 0 7px currentColor; } 100% { box-shadow: 0 0 0 4px rgba(255,255,255,0), 0 0 0 7px transparent; } }
+@media (prefers-reduced-motion: reduce) { .video.is-scelto .video-cornice { animation: none; outline: 3px solid currentColor; } }
 .video { scroll-margin-top: 24px; }
 
 /* Home: una sola immagine che cambia lentamente */
