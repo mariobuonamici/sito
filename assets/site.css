@@ -496,6 +496,11 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .indice-anni .c-lab { flex-basis: 100%; margin-bottom: 6px; }
 .indice-anni a { font-family: var(--font-tec); font-size: 18px; letter-spacing: 0.06em; text-decoration: none; padding: 2px 0; border-bottom: 1px solid transparent; }
 .indice-anni a:hover { border-bottom-color: currentColor; }
+/* News: l'anno in vista o scelto è segnato in giallo nell'elenco e sul titolo della sezione */
+.indice-anni:not(.indice-video) a { padding: 2px 4px; margin: 0 -4px; }
+.indice-anni:not(.indice-video) a[aria-current] { background: var(--giallo); }
+.news-anno-titolo { transition: background-color 300ms; }
+.news-anno.is-scelto .news-anno-titolo { background: var(--giallo); padding-left: 8px; padding-right: 8px; }
 .indice-video { flex-direction: column; flex-wrap: nowrap; gap: 0; }
 .indice-video a { font-family: var(--font); font-size: 14px; letter-spacing: 0; padding: 7px 0 7px 10px; border-bottom: 1px solid var(--filo-chiaro); border-left: 2px solid transparent; display: grid; grid-template-columns: 3.4em 1fr; gap: 8px; align-items: baseline; transition: border-color 200ms, color 200ms; }
 .indice-video a:hover { border-bottom-color: var(--filo-chiaro); color: var(--inchiostro, #111); }

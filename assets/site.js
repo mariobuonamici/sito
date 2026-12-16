@@ -136,34 +136,35 @@
   function archivio() {
     const num = cartiglio && cartiglio.querySelector('[data-campo="num"]');
     const blocchi = [...document.querySelectorAll('[data-n]')];
-    // Media: la voce dell'elenco laterale del video in vista resta evidenziata
-    const vociVideo = [...document.querySelectorAll('[data-vai-video]')];
-    const segnaVoce = (id) => vociVideo.forEach((a) => {
-      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+    // Media e News: la voce dell'elenco laterale del blocco in vista (video o anno) resta evidenziata
+    const voci = [...document.querySelectorAll('[data-vai-blocco]')];
+    const bloccoDi = (a) => { const t = document.querySelector(a.getAttribute('href')); return t && t.closest('[data-n]'); };
+    const segnaVoce = (blocco) => voci.forEach((a) => {
+      if (bloccoDi(a) === blocco) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    let sceltoIl = 0;
     if (num && blocchi.length) {
       num.textContent = blocchi[0].dataset.n;
+      segnaVoce(blocchi[0]);
       osserva(blocchi, (el) => {
-        // Subito dopo un clic sull'elenco vale il video scelto, non il vicino della stessa fila
+        // Subito dopo un clic sull'elenco vale il blocco scelto, non il vicino della stessa fila
         if (Date.now() - sceltoIl < 1500) return;
-        riscrivi(num, el.dataset.n); segnaVoce(el.id);
+        riscrivi(num, el.dataset.n); segnaVoce(el);
       });
     }
-    let sceltoIl = 0;
-    // Clic su una voce: la pagina scorre al video e la sua cornice lampeggia, così si vede quale si è scelto
-    vociVideo.forEach((a) => a.addEventListener('click', (e) => {
-      const fig = document.querySelector(a.getAttribute('href'));
-      if (!fig) return;
+    // Clic su una voce: la pagina scorre al blocco, che resta evidenziato in giallo finché non se ne sceglie un altro
+    voci.forEach((a) => a.addEventListener('click', (e) => {
+      const blocco = bloccoDi(a);
+      if (!blocco) return;
       e.preventDefault();
-      fig.scrollIntoView({ behavior: ridotto.matches ? 'auto' : 'smooth', block: 'center' });
+      blocco.scrollIntoView({ behavior: ridotto.matches ? 'auto' : 'smooth', block: blocco.matches('.video') ? 'center' : 'start' });
       history.replaceState(null, '', a.getAttribute('href'));
       sceltoIl = Date.now();
-      segnaVoce(fig.id);
-      if (num) riscrivi(num, fig.dataset.n);
-      // La cornice resta sul video scelto finché non se ne sceglie un altro
-      document.querySelectorAll('.video.is-scelto').forEach((v) => v.classList.remove('is-scelto'));
-      fig.classList.add('is-scelto');
+      segnaVoce(blocco);
+      if (num) riscrivi(num, blocco.dataset.n);
+      document.querySelectorAll('.is-scelto').forEach((v) => v.classList.remove('is-scelto'));
+      blocco.classList.add('is-scelto');
     }));
     document.querySelectorAll('.video-play').forEach((b) => {
       b.addEventListener('click', () => {
