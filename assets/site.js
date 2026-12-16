@@ -160,14 +160,20 @@
       e.preventDefault();
       blocco.scrollIntoView({ behavior: ridotto.matches ? 'auto' : 'smooth', block: blocco.matches('.video') ? 'center' : 'start' });
       history.replaceState(null, '', a.getAttribute('href'));
+      scegli(blocco);
+    }));
+    function scegli(blocco) {
       sceltoIl = Date.now();
       segnaVoce(blocco);
       if (num) riscrivi(num, blocco.dataset.n);
       document.querySelectorAll('.is-scelto').forEach((v) => v.classList.remove('is-scelto'));
       blocco.classList.add('is-scelto');
-    }));
+    }
     document.querySelectorAll('.video-play').forEach((b) => {
       b.addEventListener('click', () => {
+        // Anche il video avviato dalla griglia prende la cornice gialla
+        const blocco = b.closest('[data-n]');
+        if (blocco) scegli(blocco);
         const id = b.dataset.video;
         const f = document.createElement('iframe');
         f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
