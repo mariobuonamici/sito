@@ -644,11 +644,11 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 }
 
 /* ---------- Home: niente cornice da tavola. Foto a tutto schermo, testo sopra ---------- */
-.pagina-home { --pad-home: clamp(20px, 3.2vw, 52px); --alto-home: 84px; }
+.pagina-home { --pad-home: var(--pad); --alto-home: var(--testata); } /* logo nello stesso punto delle altre pagine */
 .pagina-home main { border-right: 0; }
 .home-testata {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  height: var(--alto-home); padding: 0 var(--pad-home); background: var(--carta);
+  height: var(--alto-home); padding: 0 var(--pad-home); background: var(--carta); border-bottom: 1px solid transparent;
 }
 .pagina-home .nav-testata { display: flex; }
 .scena {
@@ -696,7 +696,7 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 
 @media (max-width: 1023px) {
   .pagina-home { --alto-home: auto; }
-  .home-testata { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px var(--pad-home) 10px; }
+  .home-testata { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px var(--pad-home) 10px; }
   .pagina-home .nav-testata { gap: 14px; font-size: 13px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .scena { min-height: calc(100svh - 92px); }
   .scena-velo { background: linear-gradient(to top, rgba(12, 12, 12, 0.6) 0%, rgba(12, 12, 12, 0.34) 50%, rgba(12, 12, 12, 0) 85%); }
