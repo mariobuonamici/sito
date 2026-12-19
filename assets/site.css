@@ -789,48 +789,37 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 /* Telefono: velatura leggera solo nella parte bassa, dove sta il testo; il resto della foto resta pulito */
 @media (max-width: 767px) { .scena-velo { background: linear-gradient(to top, rgba(12, 12, 12, 0.42) 0%, rgba(12, 12, 12, 0.24) 30%, rgba(12, 12, 12, 0) 52%); } .scena-testo, .scena-didascalia { text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.6); } }
 
-/* Progetti e Concorsi: sole immagini, sfalsate e con molto bianco attorno; il nome compare nel bianco sotto l'immagine al passaggio del mouse */
+/* Progetti e Concorsi: sole immagini grandi, leggermente sfalsate; il nome compare nel bianco sotto l'immagine al passaggio del mouse */
 .altre-griglia {
-  list-style: none; margin: 8px 0 64px; padding: 0;
-  display: grid; grid-template-columns: repeat(4, 1fr); column-gap: clamp(28px, 4vw, 64px); row-gap: 28px; align-items: start;
+  list-style: none; margin: 8px 0 56px; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 18px; row-gap: 0; align-items: start;
 }
 .altre-griglia li { min-width: 0; }
-/* Sfalsamento: spostamenti verticali e larghezze diverse secondo uno schema fisso, così niente resta allineato */
-.altre-griglia li:nth-child(4n+2) { margin-top: 84px; }
-.altre-griglia li:nth-child(4n+3) { margin-top: 28px; }
-.altre-griglia li:nth-child(4n+4) { margin-top: 128px; }
-.altre-griglia li:nth-child(5n+1) figure { width: 86%; }
-.altre-griglia li:nth-child(5n+2) figure { width: 100%; }
-.altre-griglia li:nth-child(5n+3) figure { width: 72%; margin-left: auto; }
-.altre-griglia li:nth-child(5n+4) figure { width: 92%; margin-left: 8%; }
-.altre-griglia li:nth-child(5n+5) figure { width: 78%; }
+/* Sfalsamento leggero: piccoli spostamenti verticali e qualche immagine un po' più stretta, così le file non sono rigide */
+.altre-griglia li:nth-child(3n+2) { margin-top: 28px; }
+.altre-griglia li:nth-child(3n+3) { margin-top: 10px; }
+.altre-griglia li:nth-child(5n+3) figure { width: 90%; margin-left: auto; }
+.altre-griglia li:nth-child(5n+5) figure { width: 94%; }
 .altre-griglia a { display: block; text-decoration: none; color: var(--inchiostro); }
 .altre-griglia figure { margin: 0; }
 .altre-griglia img { display: block; width: 100%; height: auto; transition: opacity 250ms; }
 .altre-griglia figcaption {
-  min-height: 5.4em; padding-top: 10px; font-size: 13px; line-height: 1.4; color: var(--inchiostro-2);
+  min-height: 3.9em; padding-top: 7px; font-size: 13px; line-height: 1.4; color: var(--inchiostro-2);
   opacity: 0; transform: translateY(-4px); transition: opacity 220ms, transform 220ms var(--esce);
 }
-.altre-griglia figcaption b { display: inline; font-weight: 400; font-size: 15px; color: var(--inchiostro); background: var(--giallo); box-shadow: 0 0 0 2px var(--giallo); }
-.altre-griglia figcaption b::after { content: ""; display: block; height: 3px; }
+.altre-griglia figcaption b { display: block; font-weight: 400; font-size: 15px; color: var(--inchiostro); margin-bottom: 1px; }
 .altre-griglia a:hover figcaption, .altre-griglia a:focus-visible figcaption { opacity: 1; transform: none; }
 .altre-griglia:hover a:not(:hover) img { opacity: 0.78; }
-.altre-griglia a:focus-visible { outline: 3px solid var(--giallo); outline-offset: 4px; }
-@media (max-width: 1279px) {
-  .altre-griglia { grid-template-columns: repeat(3, 1fr); }
-  .altre-griglia li:nth-child(n) { margin-top: 0; }
-  .altre-griglia li:nth-child(3n+2) { margin-top: 72px; }
-  .altre-griglia li:nth-child(3n+3) { margin-top: 32px; }
-}
+.altre-griglia a:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: 4px; }
 @media (max-width: 767px) {
-  .altre-griglia { grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  .altre-griglia { grid-template-columns: 1fr 1fr; column-gap: 14px; }
   .altre-griglia li:nth-child(n) { margin-top: 0; }
-  .altre-griglia li:nth-child(2n) { margin-top: 48px; }
+  .altre-griglia li:nth-child(2n) { margin-top: 22px; }
 }
 /* Senza mouse (telefono, tablet) la didascalia è sempre visibile, piccola, sotto l'immagine */
 @media (hover: none) {
   .altre-griglia figcaption { opacity: 1; transform: none; min-height: 0; font-size: 12px; }
-  .altre-griglia figcaption b { background: none; box-shadow: none; font-size: 13px; }
+  .altre-griglia figcaption b { font-size: 13px; }
   .altre-griglia:hover a:not(:hover) img { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .altre-griglia img, .altre-griglia figcaption { transition: none; } }
