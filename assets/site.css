@@ -802,14 +802,14 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .altre-griglia li:nth-child(5n+5) figure { width: 94%; }
 .altre-griglia a { display: block; text-decoration: none; color: var(--inchiostro); }
 .altre-griglia figure { margin: 0; }
-.altre-griglia img { display: block; width: 100%; height: auto; transition: opacity 250ms; }
+.altre-griglia img { display: block; width: 100%; height: auto; filter: grayscale(1); transition: filter 400ms var(--esce), opacity 250ms; }
+.altre-griglia a:hover img, .altre-griglia a:focus-visible img { filter: none; }
 .altre-griglia figcaption {
   min-height: 3.9em; padding-top: 7px; font-size: 13px; line-height: 1.4; color: var(--inchiostro-2);
   opacity: 0; transform: translateY(-4px); transition: opacity 220ms, transform 220ms var(--esce);
 }
 .altre-griglia figcaption b { display: block; font-weight: 400; font-size: 15px; color: var(--inchiostro); margin-bottom: 1px; }
 .altre-griglia a:hover figcaption, .altre-griglia a:focus-visible figcaption { opacity: 1; transform: none; }
-.altre-griglia:hover a:not(:hover) img { opacity: 0.78; }
 .altre-griglia a:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: 4px; }
 @media (max-width: 767px) {
   .altre-griglia { grid-template-columns: 1fr 1fr; column-gap: 14px; }
@@ -820,6 +820,6 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 @media (hover: none) {
   .altre-griglia figcaption { opacity: 1; transform: none; min-height: 0; font-size: 12px; }
   .altre-griglia figcaption b { font-size: 13px; }
-  .altre-griglia:hover a:not(:hover) img { opacity: 1; }
+  .altre-griglia img { filter: none; }
 }
 @media (prefers-reduced-motion: reduce) { .altre-griglia img, .altre-griglia figcaption { transition: none; } }
