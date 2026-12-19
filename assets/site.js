@@ -66,7 +66,7 @@
   });
 
   // Home, indice dei nomi: il nome sotto il mouse (o col fuoco) mostra la sua foto a colori sullo sfondo.
-  // Senza mouse (telefono, tablet) le foto si alternano da sole ogni 3 secondi.
+  // Senza mouse (tablet) le foto si alternano da sole ogni 3 secondi; sul telefono restano solo i nomi.
   function indiceHome() {
     const sezione = document.querySelector('.indice-home');
     // I due strati per la dissolvenza si creano qui: nella pagina non restano immagini vuote
@@ -75,7 +75,10 @@
     const nomi = [...sezione.querySelectorAll('.ih-nomi a')];
     let davanti = 0; let attivo = null; let chiudi = null; let richiesta = 0;
 
+    // Sul telefono la home resta solo testo: nessuna foto di sfondo
+    const telefono = window.matchMedia('(max-width: 767px)');
     const mostra = (a) => {
+      if (telefono.matches) return;
       clearTimeout(chiudi);
       if (attivo) attivo.classList.remove('is-attivo');
       attivo = a; a.classList.add('is-attivo');
