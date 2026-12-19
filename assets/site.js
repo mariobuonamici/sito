@@ -84,11 +84,7 @@
       pre.onload = () => {
         if (n !== richiesta) return;
         dietro.src = a.dataset.img;
-        // mai ingrandire oltre la misura vera: le foto piccole restano al centro, intere
-        const nativa = Number(a.dataset.nativa) || 0;
-        const piccola = nativa && nativa < window.innerWidth * 0.9;
-        dietro.classList.toggle('is-piccola', !!piccola);
-        dietro.style.maxWidth = piccola ? nativa + 'px' : '';
+        // In home tutte le foto riempiono lo sfondo, anche le più piccole (scelta dello studio: sullo sfondo la sgranatura non si nota)
         dietro.classList.add('is-visibile');
         strati[davanti].classList.remove('is-visibile');
         davanti = 1 - davanti;

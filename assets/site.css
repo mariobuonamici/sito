@@ -836,7 +836,6 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .indice-home.is-foto .ih-sfondo { opacity: 1; }
 .ih-sfondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms var(--esce); }
 .ih-sfondo img:not([src]) { display: none; }
-.ih-sfondo img.is-piccola { inset: 50% auto auto 50%; width: auto; height: auto; max-height: 100%; transform: translate(-50%, -50%); }
 .ih-sfondo img.is-visibile { opacity: 1; }
 .ih-testo { position: relative; z-index: 1; max-width: 1500px; }
 .ih-frase { margin: 0 0 clamp(22px, 2.6vw, 40px); font-family: var(--font-tec); font-size: 14px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--inchiostro-2); transition: color 300ms; }
