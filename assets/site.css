@@ -860,3 +860,8 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 }
 @media (prefers-reduced-motion: reduce) { .ih-sfondo, .ih-sfondo img, .ih-nomi a { transition: none; } }
 
+/* Dalla home alla scheda: la pagina nuova compare in dissolvenza lenta (site.js la limita a quel passaggio) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 900ms; animation-timing-function: ease-in-out; }
+}

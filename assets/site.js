@@ -57,6 +57,14 @@
     });
   }
 
+  // Dissolvenza lenta tra le pagine solo dalla home a una scheda (click su un nome).
+  // Il foglio di stile la attiva ovunque; qui la si salta in tutti gli altri passaggi.
+  let versoScheda = false;
+  window.addEventListener('pageswap', (e) => {
+    if (e.viewTransition && !versoScheda) e.viewTransition.skipTransition();
+    versoScheda = false;
+  });
+
   // Home, indice dei nomi: il nome sotto il mouse (o col fuoco) mostra la sua foto a colori sullo sfondo.
   // Senza mouse (telefono, tablet) le foto si alternano da sole ogni 3 secondi.
   function indiceHome() {
@@ -98,6 +106,7 @@
     };
 
     nomi.forEach((a) => {
+      a.addEventListener('click', () => { versoScheda = true; });
       a.addEventListener('mouseenter', () => mostra(a));
       a.addEventListener('focus', () => mostra(a));
       a.addEventListener('blur', nascondi);
