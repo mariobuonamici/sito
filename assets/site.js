@@ -64,7 +64,6 @@
     // I due strati per la dissolvenza si creano qui: nella pagina non restano immagini vuote
     const sfondo = sezione.querySelector('.ih-sfondo');
     const strati = [0, 1].map(() => { const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; sfondo.append(im); return im; });
-    const didascalia = sezione.querySelector('.ih-didascalia');
     const nomi = [...sezione.querySelectorAll('.ih-nomi a')];
     let davanti = 0; let attivo = null; let chiudi = null; let richiesta = 0;
 
@@ -73,10 +72,6 @@
       if (attivo) attivo.classList.remove('is-attivo');
       attivo = a; a.classList.add('is-attivo');
       sezione.classList.add('is-scelta');
-      const titolo = a.firstChild.textContent;
-      didascalia.innerHTML = '';
-      const b = document.createElement('b'); b.textContent = titolo;
-      didascalia.append(b, ' ' + (a.dataset.dati || ''));
       if (!a.dataset.img) { sezione.classList.remove('is-foto'); return; }
       const n = ++richiesta;
       const dietro = strati[1 - davanti];

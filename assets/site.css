@@ -852,14 +852,11 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .indice-home.is-foto .ih-nomi a { color: rgba(255, 255, 255, 0.32); }
 .indice-home.is-foto .ih-nomi li + li::before { color: rgba(255, 255, 255, 0.25); }
 .indice-home.is-foto .ih-nomi a.is-attivo, .indice-home.is-foto .ih-nomi a.is-attivo sup { color: #fff; }
-.ih-didascalia { position: fixed; left: var(--pad-home); right: var(--pad-home); bottom: 26px; z-index: 1; margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.85); opacity: 0; transition: opacity 300ms; pointer-events: none; }
-.ih-didascalia b { display: block; font-weight: 400; font-size: 18px; color: #fff; }
-.indice-home.is-foto .ih-didascalia { opacity: 1; }
 .pagina-home .piede { position: relative; z-index: 1; background: var(--carta); }
 @media (max-width: 767px) {
   .indice-home { padding-bottom: 110px; }
   .ih-nomi { font-size: clamp(22px, 6.4vw, 30px); line-height: 1.16; }
   .ih-frase { font-size: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .ih-sfondo, .ih-sfondo img, .ih-nomi a, .ih-didascalia { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ih-sfondo, .ih-sfondo img, .ih-nomi a { transition: none; } }
 
