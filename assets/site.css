@@ -827,3 +827,40 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
   .altre-griglia img { filter: none; }
 }
 @media (prefers-reduced-motion: reduce) { .altre-griglia img, .altre-griglia figcaption { transition: none; } }
+
+/* Home, indice dei nomi: testo continuo con tutti i lavori; la foto del nome sotto il mouse riempie lo sfondo */
+.pagina-home .home-testata { position: relative; z-index: 2; }
+.indice-home { position: relative; min-height: calc(100svh - var(--alto-home)); padding: clamp(28px, 4.5vw, 72px) var(--pad-home) 140px; }
+.ih-sfondo { position: fixed; inset: 0; z-index: 0; background: #151515; opacity: 0; transition: opacity 450ms var(--esce); pointer-events: none; }
+.ih-sfondo::after { content: ""; position: absolute; inset: 0; background: rgba(12, 12, 12, 0.38); }
+.indice-home.is-foto .ih-sfondo { opacity: 1; }
+.ih-sfondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms var(--esce); }
+.ih-sfondo img:not([src]) { display: none; }
+.ih-sfondo img.is-piccola { inset: 50% auto auto 50%; width: auto; height: auto; max-height: 100%; transform: translate(-50%, -50%); }
+.ih-sfondo img.is-visibile { opacity: 1; }
+.ih-testo { position: relative; z-index: 1; max-width: 1500px; }
+.ih-frase { margin: 0 0 clamp(22px, 2.6vw, 40px); font-family: var(--font-tec); font-size: 14px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--inchiostro-2); transition: color 300ms; }
+.ih-nomi { list-style: none; margin: 0; padding: 0; font-family: var(--font-tit); font-size: clamp(26px, 2.75vw, 50px); line-height: 1.14; letter-spacing: -0.012em; text-wrap: pretty; }
+.ih-nomi li { display: inline; }
+.ih-nomi li + li::before { content: " / "; color: #c4c4c4; transition: color 300ms; }
+.ih-nomi a { color: var(--inchiostro); text-decoration: none; transition: color 300ms; }
+.ih-nomi sup { margin-left: 0.12em; font-family: var(--font-tec); font-size: 0.3em; letter-spacing: 0.08em; vertical-align: 1.6em; line-height: 0; color: var(--inchiostro-2); transition: color 300ms; }
+.ih-nomi a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+/* Con un nome scelto: gli altri si attenuano; sopra la foto il testo diventa bianco */
+.indice-home.is-scelta .ih-nomi a { color: #c9c9c9; }
+.indice-home.is-scelta .ih-nomi a.is-attivo { color: var(--inchiostro); }
+.indice-home.is-foto .ih-frase, .indice-home.is-foto .ih-nomi sup { color: rgba(255, 255, 255, 0.6); }
+.indice-home.is-foto .ih-nomi a { color: rgba(255, 255, 255, 0.32); }
+.indice-home.is-foto .ih-nomi li + li::before { color: rgba(255, 255, 255, 0.25); }
+.indice-home.is-foto .ih-nomi a.is-attivo, .indice-home.is-foto .ih-nomi a.is-attivo sup { color: #fff; }
+.ih-didascalia { position: fixed; left: var(--pad-home); right: var(--pad-home); bottom: 26px; z-index: 1; margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.85); opacity: 0; transition: opacity 300ms; pointer-events: none; }
+.ih-didascalia b { display: block; font-weight: 400; font-size: 18px; color: #fff; }
+.indice-home.is-foto .ih-didascalia { opacity: 1; }
+.pagina-home .piede { position: relative; z-index: 1; background: var(--carta); }
+@media (max-width: 767px) {
+  .indice-home { padding-bottom: 110px; }
+  .ih-nomi { font-size: clamp(22px, 6.4vw, 30px); line-height: 1.16; }
+  .ih-frase { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ih-sfondo, .ih-sfondo img, .ih-nomi a, .ih-didascalia { transition: none; } }
+

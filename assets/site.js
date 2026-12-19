@@ -33,7 +33,7 @@
   if (classi.contains('pagina-progetto')) {
     progetto();
   } else if (classi.contains('pagina-home')) {
-    vetrina();
+    if (document.querySelector('.indice-home')) indiceHome(); else vetrina();
   } else if (classi.contains('pagina-news') || classi.contains('pagina-media')) {
     archivio();
   } else {
@@ -55,6 +55,72 @@
         f.focus();
       });
     });
+  }
+
+  // Home, indice dei nomi: il nome sotto il mouse (o col fuoco) mostra la sua foto a colori sullo sfondo.
+  // Senza mouse (telefono, tablet) le foto si alternano da sole ogni 3 secondi.
+  function indiceHome() {
+    const sezione = document.querySelector('.indice-home');
+    const strati = [...sezione.querySelectorAll('.ih-sfondo img')];
+    const didascalia = sezione.querySelector('.ih-didascalia');
+    const nomi = [...sezione.querySelectorAll('.ih-nomi a')];
+    let davanti = 0; let attivo = null; let chiudi = null; let richiesta = 0;
+
+    const mostra = (a) => {
+      clearTimeout(chiudi);
+      if (attivo) attivo.classList.remove('is-attivo');
+      attivo = a; a.classList.add('is-attivo');
+      sezione.classList.add('is-scelta');
+      const titolo = a.firstChild.textContent;
+      didascalia.innerHTML = '';
+      const b = document.createElement('b'); b.textContent = titolo;
+      didascalia.append(b, ' ' + (a.dataset.dati || ''));
+      if (!a.dataset.img) { sezione.classList.remove('is-foto'); return; }
+      const n = ++richiesta;
+      const dietro = strati[1 - davanti];
+      const pre = new Image();
+      pre.onload = () => {
+        if (n !== richiesta) return;
+        dietro.src = a.dataset.img;
+        // mai ingrandire oltre la misura vera: le foto piccole restano al centro, intere
+        const nativa = Number(a.dataset.nativa) || 0;
+        const piccola = nativa && nativa < window.innerWidth * 0.9;
+        dietro.classList.toggle('is-piccola', !!piccola);
+        dietro.style.maxWidth = piccola ? nativa + 'px' : '';
+        dietro.classList.add('is-visibile');
+        strati[davanti].classList.remove('is-visibile');
+        davanti = 1 - davanti;
+        sezione.classList.add('is-foto');
+      };
+      pre.src = a.dataset.img;
+    };
+    const nascondi = () => {
+      clearTimeout(chiudi);
+      chiudi = setTimeout(() => {
+        richiesta++;
+        sezione.classList.remove('is-foto', 'is-scelta');
+        if (attivo) attivo.classList.remove('is-attivo');
+        attivo = null;
+      }, 180);
+    };
+
+    nomi.forEach((a) => {
+      a.addEventListener('mouseenter', () => mostra(a));
+      a.addEventListener('focus', () => mostra(a));
+      a.addEventListener('blur', nascondi);
+    });
+    sezione.querySelector('.ih-nomi').addEventListener('mouseleave', nascondi);
+
+    // Senza mouse: giro automatico tra i nomi che hanno una foto
+    const senzaMouse = window.matchMedia('(hover: none)').matches;
+    const ridottoMoto = ridotto.matches;
+    if (senzaMouse && !ridottoMoto) {
+      const conFoto = nomi.filter((a) => a.dataset.img);
+      let i = 0;
+      const giro = () => { if (!document.hidden) { mostra(conFoto[i]); i = (i + 1) % conFoto.length; } };
+      giro();
+      setInterval(giro, 3000);
+    }
   }
 
   // Home: una tavola alla volta, dissolvenza lenta, pausa e scelta diretta
