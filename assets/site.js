@@ -61,7 +61,9 @@
   // Senza mouse (telefono, tablet) le foto si alternano da sole ogni 3 secondi.
   function indiceHome() {
     const sezione = document.querySelector('.indice-home');
-    const strati = [...sezione.querySelectorAll('.ih-sfondo img')];
+    // I due strati per la dissolvenza si creano qui: nella pagina non restano immagini vuote
+    const sfondo = sezione.querySelector('.ih-sfondo');
+    const strati = [0, 1].map(() => { const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; sfondo.append(im); return im; });
     const didascalia = sezione.querySelector('.ih-didascalia');
     const nomi = [...sezione.querySelectorAll('.ih-nomi a')];
     let davanti = 0; let attivo = null; let chiudi = null; let richiesta = 0;
