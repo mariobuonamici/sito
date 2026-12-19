@@ -789,15 +789,26 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 /* Telefono: velatura leggera solo nella parte bassa, dove sta il testo; il resto della foto resta pulito */
 @media (max-width: 767px) { .scena-velo { background: linear-gradient(to top, rgba(12, 12, 12, 0.42) 0%, rgba(12, 12, 12, 0.24) 30%, rgba(12, 12, 12, 0) 52%); } .scena-testo, .scena-didascalia { text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.6); } }
 
-/* Progetti e Concorsi: sole immagini grandi in file regolari (tutte 3:2); il nome compare sopra l'immagine al passaggio del mouse */
+/* Progetti e Concorsi: mosaico da rivista. Riquadri di misure diverse (grande 2x2, largo 2x1, alto 1x2)
+   incastrati senza vuoti; l'altezza delle file è fissa e segue la larghezza della colonna (3:2). */
+.albo:has(.altre-griglia) { container-type: inline-size; }
 .altre-griglia {
+  --col: 4; --gap: 14px;
   list-style: none; margin: 8px 0 56px; padding: 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start;
+  display: grid; grid-template-columns: repeat(var(--col), 1fr); gap: var(--gap);
+  grid-auto-rows: calc((100cqw - (var(--col) - 1) * var(--gap)) / var(--col) * 2 / 3);
+  grid-auto-flow: row dense;
 }
 .altre-griglia li { min-width: 0; }
+.altre-griglia li.m-grande { grid-column: span 2; grid-row: span 2; }
+.altre-griglia li.m-larga { grid-column: span 2; }
+.altre-griglia li.m-alta { grid-row: span 2; }
+.altre-griglia a, .altre-griglia figure { height: 100%; }
+@media (max-width: 1023px) { .altre-griglia { --col: 3; } }
+@media (max-width: 767px) { .altre-griglia { --col: 2; --gap: 10px; } }
 .altre-griglia a { display: block; text-decoration: none; color: var(--inchiostro); }
 .altre-griglia figure { position: relative; margin: 0; overflow: hidden; }
-.altre-griglia img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; filter: grayscale(1); transition: filter 400ms var(--esce); }
+.altre-griglia img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter 400ms var(--esce); }
 .altre-griglia a:hover img, .altre-griglia a:focus-visible img { filter: none; }
 /* La didascalia compare sopra l'immagine, in basso, su una velatura scura che la rende leggibile */
 .altre-griglia figcaption {
@@ -809,14 +820,10 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .altre-griglia figcaption b { display: block; font-weight: 400; font-size: 16px; color: #fff; margin-bottom: 1px; }
 .altre-griglia a:hover figcaption, .altre-griglia a:focus-visible figcaption { opacity: 1; transform: none; }
 .altre-griglia a:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: 4px; }
-@media (max-width: 767px) {
-  .altre-griglia { grid-template-columns: 1fr 1fr; column-gap: 14px; row-gap: 18px; }
-}
-/* Senza mouse (telefono, tablet) la didascalia è sempre visibile, piccola, sotto l'immagine */
+/* Senza mouse (telefono, tablet) la didascalia bianca resta sempre visibile sull'immagine, che resta a colori */
 @media (hover: none) {
-  .altre-griglia figure { overflow: visible; }
-  .altre-griglia figcaption { position: static; opacity: 1; transform: none; background: none; padding: 6px 0 0; font-size: 12px; color: var(--inchiostro-2); }
-  .altre-griglia figcaption b { font-size: 13px; color: var(--inchiostro); }
+  .altre-griglia figcaption { opacity: 1; transform: none; padding: 28px 10px 8px; font-size: 11px; }
+  .altre-griglia figcaption b { font-size: 13px; }
   .altre-griglia img { filter: none; }
 }
 @media (prefers-reduced-motion: reduce) { .altre-griglia img, .altre-griglia figcaption { transition: none; } }
