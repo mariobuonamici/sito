@@ -133,7 +133,7 @@
   --inchiostro-2: #4d4d4d;
   --filo: #c9c9c7;
   --filo-chiaro: #e7e7e5;
-  --rosso: #d7261e;
+  --rosso: #a8291c; /* rosso scuro caldo */
   --giallo: #f2c500;
   --cornice: 0px;
   --linea: #d6d6d3;
@@ -328,7 +328,8 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .albo-tabella th a { text-decoration-color: var(--filo); }
 .albo-tabella th a:hover { text-decoration-color: currentColor; }
 .e-vinto { color: var(--rosso); font-weight: 700; }
-.e-menzione { font-weight: 700; }
+.e-menzione { color: var(--rosso); font-weight: 700; }
+.e-piazzato { color: var(--rosso); font-weight: 700; }
 .e-part { color: var(--inchiostro-2); font-size: 13px; }
 .albo-tabella tbody tr:hover .e-vinto { color: var(--inchiostro); }
 
@@ -947,3 +948,11 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .albo-tabella tbody tr:hover .albo-mini, .albo-tabella tbody tr:focus-within .albo-mini { filter: none; }
 @media (hover: none) { .albo-mini { filter: none; } }
 @media (prefers-reduced-motion: reduce) { .albo-mini { transition: none; } }
+
+/* Elenco: al passaggio niente fondo giallo; la sottolineatura del titolo diventa gialla e la foto si colora */
+.albo-tabella tbody tr:hover, .albo-tabella tbody tr:focus-within { background: none; }
+.albo-tabella tbody tr:hover td, .albo-tabella tbody tr:hover th,
+.albo-tabella tbody tr:focus-within td, .albo-tabella tbody tr:focus-within th { border-bottom-color: var(--filo-chiaro); }
+.albo-tabella th a span { text-decoration-thickness: 1px; transition: text-decoration-color 160ms var(--esce); }
+.albo-tabella tbody tr:hover th a span, .albo-tabella tbody tr:focus-within th a span { text-decoration-color: var(--giallo); text-decoration-thickness: 3px; }
+.albo-tabella tbody tr:hover .e-vinto { color: var(--rosso); }
