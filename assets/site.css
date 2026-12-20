@@ -909,3 +909,16 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .indice-home:has(.ih-tempo:hover) .ih-scala { border-bottom-color: var(--giallo); }
 .indice-home:has(.ih-tempo:hover) .ih-tacca { background: var(--giallo); transition-delay: calc(var(--ordine) * 14ms); }
 .indice-home:has(.ih-tempo:hover) .ih-anno { color: var(--inchiostro); }
+
+/* Schede sul telefono: relazione chiusa dopo il primo paragrafo, si apre col comando */
+.rel-apri { display: none; }
+@media (max-width: 767px) {
+  .relazione-testo.ha-resto:not(.is-aperta) .rel-resto { display: none; }
+  .rel-apri:not([hidden]) {
+    display: inline-flex; gap: 10px; align-items: center; width: fit-content; justify-self: start; align-self: start; margin: 4px 0 8px; padding: 10px 0;
+    font-family: var(--font-tec); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--inchiostro); background: none; border: 0; border-bottom: 2px solid var(--inchiostro); border-radius: 0; cursor: pointer;
+  }
+  .rel-apri:hover, .rel-apri:focus-visible { background: var(--giallo); }
+}
+

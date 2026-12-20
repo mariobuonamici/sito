@@ -281,6 +281,30 @@
   }
 
   function progetto() {
+    // Telefono: della relazione si vede il primo paragrafo; il resto si apre con «Leggi tutta la relazione».
+    // Senza script il testo resta tutto visibile; su PC e tablet il comando non compare.
+    const testo = document.querySelector('.relazione-testo');
+    const primo = testo && testo.querySelector('p');
+    if (primo) {
+      const figli = [...testo.children];
+      const resto = figli.slice(figli.indexOf(primo) + 1);
+      if (resto.length) {
+        resto.forEach((el) => el.classList.add('rel-resto'));
+        testo.classList.add('ha-resto');
+        const apri = document.createElement('button');
+        apri.type = 'button';
+        apri.className = 'rel-apri';
+        apri.setAttribute('aria-expanded', 'false');
+        apri.innerHTML = 'Leggi tutta la relazione <span aria-hidden="true">↓</span>';
+        apri.addEventListener('click', () => {
+          testo.classList.add('is-aperta');
+          apri.setAttribute('aria-expanded', 'true');
+          apri.hidden = true;
+        });
+        testo.after(apri);
+      }
+    }
+
     const num = cartiglio && cartiglio.querySelector('[data-campo="num"]');
     const tavole = [...document.querySelectorAll('[data-n]')];
     if (num && tavole.length) osserva(tavole, (el) => riscrivi(num, el.dataset.n));
