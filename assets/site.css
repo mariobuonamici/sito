@@ -934,3 +934,10 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .albo-viste button:hover { color: var(--inchiostro); }
 .albo-viste button[aria-pressed="true"] { color: var(--inchiostro); border-bottom-color: var(--inchiostro); cursor: default; }
 .albo-viste button:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: 3px; }
+/* Commutatore più visibile: la vista scelta ha la linea gialla, l'altra la mostra sottile al passaggio */
+.albo-viste button { border-bottom-width: 3px; }
+.albo-viste button[aria-pressed="true"] { border-bottom-color: var(--giallo); }
+@media (hover: hover) { .albo-viste button[aria-pressed="false"]:hover { background: linear-gradient(var(--giallo), var(--giallo)) left bottom / 100% 1.5px no-repeat; } }
+/* Icone del commutatore: quadrati per le immagini, righe per l'elenco */
+.albo-viste button { display: inline-flex; align-items: center; gap: 8px; }
+.albo-icona { flex: none; fill: currentColor; transform: translateY(-0.5px); }

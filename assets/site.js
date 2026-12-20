@@ -444,11 +444,16 @@
     viste.className = 'albo-viste';
     viste.setAttribute('role', 'group');
     viste.setAttribute('aria-label', 'Modo di vedere i lavori');
+    // Le icone: quattro quadrati per le immagini, tre righe per l'elenco
+    const ICONE = {
+      immagini: '<rect x="1" y="1" width="5" height="5"/><rect x="8" y="1" width="5" height="5"/><rect x="1" y="8" width="5" height="5"/><rect x="8" y="8" width="5" height="5"/>',
+      elenco: '<rect x="1" y="1.5" width="12" height="1.6"/><rect x="1" y="6.2" width="12" height="1.6"/><rect x="1" y="10.9" width="12" height="1.6"/>',
+    };
     const bottoni = [['immagini', 'Immagini'], ['elenco', 'Elenco']].map(([v, testo]) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.vista = v;
-      b.textContent = testo;
+      b.innerHTML = `<svg class="albo-icona" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true" focusable="false">${ICONE[v]}</svg>${testo}`;
       viste.append(b);
       return b;
     });
