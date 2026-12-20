@@ -375,8 +375,8 @@
     };
 
     const PROGETTI = {
-      num: '', esito: '25 progetti, 2001–2026', ente: 'Enti pubblici, imprese e privati',
-      luogo: 'Pisa, Lucca e provincia', anno: '2001–2026', gruppo: 'Scuole, riuso, residenze, spazi pubblici, interni', vinto: false,
+      num: '', esito: '2001–2026', ente: 'Enti pubblici, imprese e privati',
+      luogo: 'Pisa, Lucca e provincia', anno: '', gruppo: 'Scuole, riuso, residenze, spazi pubblici, interni', vinto: false,
       disegno: '', lab: { esito: 'Progetti', ente: 'Clienti', luogo: 'Luoghi', anno: 'Anni', gruppo: 'Temi' }
     };
 
@@ -407,6 +407,7 @@
     const scrivi = (dati) => {
       cartiglio.classList.toggle('is-vinto', !!dati.vinto);
       cartiglio.classList.toggle('is-fuori', !dati.num);
+      cartiglio.classList.toggle('senza-anno', !dati.anno);
       const lab = dati.lab || LAB_TAVOLA;
       Object.keys(lab).forEach((k) => { if (etichette[k]) etichette[k].textContent = lab[k]; });
       ['esito', 'ente', 'luogo', 'anno', 'gruppo', 'num'].forEach((k, i) => riscrivi(campi[k], dati[k], i * 40));

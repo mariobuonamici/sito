@@ -995,3 +995,8 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .nav a { border-bottom-width: 2px; }
 .nav a[aria-current="page"] { border-bottom-color: var(--giallo); }
 .nav a:not([aria-current="page"]):hover { border-bottom-color: transparent; background: linear-gradient(var(--giallo), var(--giallo)) left bottom / 100% 1px no-repeat; }
+
+/* Cartiglio senza anno (riepilogo di Progetti, dove gli anni sono già nella prima riga): il luogo prende tutta la larghezza */
+.cartiglio.senza-anno .cartiglio-doppia { grid-template-columns: 1fr; }
+.cartiglio.senza-anno .cartiglio-doppia .cartiglio-riga:last-child { display: none; }
+.cartiglio.senza-anno .cartiglio-doppia .cartiglio-riga:first-child { border-right: 0; }
