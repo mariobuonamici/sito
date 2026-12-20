@@ -898,8 +898,14 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 /* Dove il provino non c'è (telefono, tablet) il righello non ha bisogno dello spazio sotto */
 @media (max-width: 767px), (hover: none) { .ih-scala { margin-bottom: clamp(44px, 4.5vw, 64px); } }
 
-/* «contesto» e «tempo» sottolineati col giallo del sito, lo stesso delle tacche del righello; la frase un po' più grande */
+/* La frase un po' più grande */
 .ih-frase { font-size: clamp(16px, 1.45vw, 21px); letter-spacing: 0.12em; }
 /* Sul telefono la frase resta su una riga: la misura segue la larghezza dello schermo (26 = larghezza della frase in multipli della misura del testo, con un po' di margine) */
-@media (max-width: 767px) { .ih-frase { font-size: clamp(9px, calc((100vw - 36px) / 26), 14px); letter-spacing: 0.06em; white-space: nowrap; } .ih-parola { text-decoration-thickness: 2px; text-underline-offset: 4px; } }
-.ih-parola { color: var(--inchiostro); text-decoration: underline; text-decoration-color: var(--giallo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+@media (max-width: 767px) { .ih-frase { font-size: clamp(9px, calc((100vw - 36px) / 26), 14px); letter-spacing: 0.06em; white-space: nowrap; } }
+/* «tempo» un po' più scuro, senza sottolineatura (non è un link). Col mouse sopra il righello si accende di giallo, tacca dopo tacca */
+.ih-tempo { color: #000; cursor: default; }
+.ih-frase { color: #8a8a8a; }
+.ih-scala { transition: border-color 400ms; }
+.indice-home:has(.ih-tempo:hover) .ih-scala { border-bottom-color: var(--giallo); }
+.indice-home:has(.ih-tempo:hover) .ih-tacca { background: var(--giallo); transition-delay: calc(var(--ordine) * 14ms); }
+.indice-home:has(.ih-tempo:hover) .ih-anno { color: var(--inchiostro); }
