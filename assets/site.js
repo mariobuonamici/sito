@@ -469,3 +469,75 @@
     scegli(salvata === 'elenco' ? 'elenco' : 'immagini');
   });
 })();
+
+// Contatti: del profilo si vedono il nome e il primo paragrafo; il resto si apre cliccando sul nome
+// (sottolineato in giallo, con la freccia) o quando compare il ritratto. Senza script il testo resta tutto visibile.
+(function () {
+  const testo = document.querySelector('.bio-testo');
+  const titolo = testo && testo.querySelector('h4');
+  const primo = testo && testo.querySelector('p');
+  if (!primo || !titolo) return;
+  const figli = [...testo.children];
+  const resto = figli.slice(figli.indexOf(primo) + 1);
+  if (!resto.length) return;
+  resto.forEach((el) => el.classList.add('bio-resto'));
+  testo.classList.add('ha-resto');
+  const nome = document.createElement('button');
+  nome.type = 'button';
+  nome.className = 'bio-nome';
+  nome.setAttribute('aria-expanded', 'false');
+  nome.innerHTML = '<span class="bio-nome-testo"></span> <span class="bio-freccia" aria-hidden="true">↓</span>';
+  nome.firstChild.textContent = titolo.textContent;
+  titolo.textContent = '';
+  titolo.appendChild(nome);
+  const freccia = nome.querySelector('.bio-freccia');
+  const ritratto = document.querySelector('.bio-ritratto');
+  let pausa = 0;
+  const apriProfilo = (sposta) => {
+    if (testo.classList.contains('is-aperta') || Date.now() < pausa) return;
+    testo.classList.add('is-aperta');
+    nome.setAttribute('aria-expanded', 'true');
+    freccia.textContent = '↑';
+    if (ritratto) ritratto.classList.add('is-ritratto');
+    chiudi.hidden = false;
+    if (sposta) {
+      resto[0].setAttribute('tabindex', '-1');
+      resto[0].focus({ preventScroll: true });
+    }
+  };
+  // Chiusura immediata: torna al primo paragrafo e allo schizzo; dal fondo riporta la pagina sul profilo
+  const chiudiProfilo = (risali) => {
+    testo.classList.remove('is-aperta');
+    if (ritratto) {
+      ritratto.classList.add('subito');
+      ritratto.classList.remove('is-ritratto');
+      requestAnimationFrame(() => requestAnimationFrame(() => ritratto.classList.remove('subito')));
+    }
+    chiudi.hidden = true;
+    nome.setAttribute('aria-expanded', 'false');
+    freccia.textContent = '↓';
+    pausa = Date.now() + 1500;  // la pagina che scorre non deve riaprirlo passando sotto il mouse
+    if (risali) {
+      const sez = testo.closest('.bio') || testo;
+      const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const y = sez.getBoundingClientRect().top + scrollY - 90;
+      if (y < scrollY) window.scrollTo({ top: y, behavior: ridotto ? 'auto' : 'smooth' });
+      nome.focus({ preventScroll: true });
+    }
+  };
+  const chiudi = document.createElement('button');
+  chiudi.type = 'button';
+  chiudi.className = 'bio-chiudi';
+  chiudi.hidden = true;
+  chiudi.innerHTML = 'Chiudi il profilo <span aria-hidden="true">↑</span>';
+  chiudi.addEventListener('click', () => chiudiProfilo(true));
+  nome.addEventListener('click', () => {
+    if (testo.classList.contains('is-aperta')) chiudiProfilo(false);
+    else { pausa = 0; apriProfilo(true); }
+  });
+  if (ritratto) {
+    ritratto.addEventListener('mouseenter', () => apriProfilo(false));
+    ritratto.addEventListener('click', () => apriProfilo(false));
+  }
+  testo.appendChild(chiudi);
+})();
