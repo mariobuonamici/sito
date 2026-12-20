@@ -65,7 +65,7 @@
     versoScheda = false;
   });
 
-  // Home, indice dei nomi: il nome sotto il mouse (o col fuoco) mostra un piccolo provino della sua foto accanto.
+  // Home, indice dei nomi: il nome sotto il mouse (o col fuoco) mostra un piccolo provino tondo della sua foto sul righello, sotto il suo anno.
   // Senza mouse (telefono, tablet) e su schermi stretti restano solo i nomi, senza foto.
   function indiceHome() {
     const sezione = document.querySelector('.indice-home');
@@ -84,6 +84,7 @@
       if (attivo) attivo.classList.remove('is-attivo');
       attivo = a; a.classList.add('is-attivo');
       sezione.classList.add('is-scelta');
+      posa(a);
       if (!a.dataset.img || senzaFoto) { richiesta++; sezione.classList.remove('is-foto'); return; }
       const n = ++richiesta;
       const dietro = strati[1 - davanti];
@@ -98,21 +99,12 @@
       };
       pre.src = a.dataset.img;
     };
-    // Il provino segue il mouse, in basso a destra del puntatore; vicino ai bordi si sposta dall'altra parte
-    let mx = -999; let my = -999; let inCoda = false;
-    const posa = () => {
-      inCoda = false;
-      const w = sfondo.offsetWidth; const h = sfondo.offsetHeight;
-      let x = mx + 28; let y = my + 28;
-      if (x + w > window.innerWidth - 12) x = mx - w - 28;
-      if (y + h > window.innerHeight - 12) y = my - h - 28;
-      sfondo.style.setProperty('--px', Math.round(x) + 'px');
-      sfondo.style.setProperty('--py', Math.round(y) + 'px');
+    // Il provino tondo sta sul righello, sotto l'anno del progetto (la stessa posizione della sua tacca)
+    sezione.querySelector('.ih-scala').append(sfondo);
+    const posa = (a) => {
+      const t = sezione.querySelector(`.ih-tacca[data-k="${a.dataset.k}"]`);
+      if (t) sfondo.style.setProperty('--x', t.style.getPropertyValue('--x'));
     };
-    sezione.addEventListener('mousemove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      if (!inCoda) { inCoda = true; requestAnimationFrame(posa); }
-    });
 
     const nascondi = () => {
       clearTimeout(chiudi);
@@ -152,10 +144,7 @@
     nomi.forEach((a) => {
       a.addEventListener('click', () => { versoScheda = true; });
       a.addEventListener('mouseenter', () => mostra(a));
-      a.addEventListener('focus', () => {
-        // con la tastiera non c'è il mouse: il provino si posa accanto al nome
-        const r = a.getBoundingClientRect(); mx = r.right; my = r.top; posa(); mostra(a);
-      });
+      a.addEventListener('focus', () => mostra(a));
       a.addEventListener('blur', nascondi);
     });
     sezione.querySelector('.ih-nomi').addEventListener('mouseleave', nascondi);
