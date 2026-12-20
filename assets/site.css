@@ -900,5 +900,6 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 
 /* «contesto» e «tempo» sottolineati col giallo del sito, lo stesso delle tacche del righello; la frase un po' più grande */
 .ih-frase { font-size: clamp(16px, 1.45vw, 21px); letter-spacing: 0.12em; }
-@media (max-width: 767px) { .ih-frase { font-size: 14px; letter-spacing: 0.1em; } }
+/* Sul telefono la frase resta su una riga: la misura segue la larghezza dello schermo (26 = larghezza della frase in multipli della misura del testo, con un po' di margine) */
+@media (max-width: 767px) { .ih-frase { font-size: clamp(9px, calc((100vw - 36px) / 26), 14px); letter-spacing: 0.06em; white-space: nowrap; } .ih-parola { text-decoration-thickness: 2px; text-underline-offset: 4px; } }
 .ih-parola { color: var(--inchiostro); text-decoration: underline; text-decoration-color: var(--giallo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
