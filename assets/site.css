@@ -882,3 +882,18 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .pagina-home main { flex: 1; display: flex; flex-direction: column; }
 .pagina-home .indice-home { flex: 1; min-height: 0; padding-bottom: clamp(40px, 5vw, 72px); }
 
+/* Home, il tempo in scala: righello dal primo all'ultimo anno, una tacca per lavoro */
+.ih-scala { position: relative; height: 64px; margin: 0 0 clamp(44px, 4.5vw, 64px); border-bottom: 1px solid var(--inchiostro-2); transition: border-color 300ms; }
+.ih-tacche { position: absolute; inset: 0; }
+.ih-tacca { position: absolute; left: var(--x); bottom: calc(4px + var(--pila) * 9px); width: 2px; height: 6px; background: var(--inchiostro); transform: translateX(-50%); transition: background 200ms, height 200ms, width 200ms; animation: tacca-entra 500ms var(--esce) both; animation-delay: calc(var(--ordine) * 28ms + 200ms); }
+.ih-tacca.is-accesa { width: 5px; height: 9px; background: var(--giallo); }
+.ih-anno { position: absolute; left: var(--x); top: 100%; margin-top: 7px; transform: translateX(-50%); font-family: var(--font-tec); font-size: 12px; letter-spacing: 0.08em; color: var(--inchiostro-2); transition: color 300ms; }
+.ih-anno:first-of-type { transform: none; }
+.ih-anno:last-of-type { transform: translateX(-100%); }
+.indice-home.is-foto .ih-scala { border-bottom-color: rgba(255, 255, 255, 0.6); }
+.indice-home.is-foto .ih-tacca:not(.is-accesa) { background: rgba(255, 255, 255, 0.55); }
+.indice-home.is-foto .ih-anno { color: rgba(255, 255, 255, 0.6); }
+@keyframes tacca-entra { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translateX(-50%); } }
+@media (max-width: 767px) { .ih-scala { height: 56px; } .ih-anno { font-size: 10px; } }
+@media (prefers-reduced-motion: reduce) { .ih-tacca { animation: none; } }
+

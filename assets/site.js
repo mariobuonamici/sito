@@ -108,6 +108,21 @@
       }, 180);
     };
 
+    // Il righello del tempo: la tacca del nome sotto il mouse (o col fuoco) si accende
+    const tacche = new Map([...sezione.querySelectorAll('.ih-tacca')].map((t) => [t.dataset.k, t]));
+    let tacca = null;
+    const accendi = (a) => {
+      if (tacca) tacca.classList.remove('is-accesa');
+      tacca = tacche.get(a ? a.dataset.k : '') || null;
+      if (tacca) tacca.classList.add('is-accesa');
+    };
+    nomi.forEach((a) => {
+      a.addEventListener('mouseenter', () => accendi(a));
+      a.addEventListener('focus', () => accendi(a));
+      a.addEventListener('blur', () => accendi(null));
+    });
+    sezione.querySelector('.ih-nomi').addEventListener('mouseleave', () => accendi(null));
+
     nomi.forEach((a) => {
       a.addEventListener('click', () => { versoScheda = true; });
       a.addEventListener('mouseenter', () => mostra(a));
