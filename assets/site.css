@@ -986,3 +986,7 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .bio-ritratto:hover .bio-schizzo { opacity: 1; }
 @media (hover: none) { .bio-schizzo { display: none; } }
 @media (prefers-reduced-motion: reduce) { .bio-schizzo { transition: none; } }
+
+/* Home: nomi più grandi, da manifesto */
+@media (min-width: 768px) { .ih-nomi { font-size: clamp(30px, 3.7vw, 72px); line-height: 1.06; letter-spacing: -0.022em; } }
+.ih-nomi sup { font-size: 0.26em; vertical-align: 1.9em; }
