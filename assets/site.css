@@ -904,7 +904,7 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 @media (max-width: 767px) { .ih-frase { font-size: clamp(9px, calc((100vw - 36px) / 26), 14px); letter-spacing: 0.06em; white-space: nowrap; } }
 /* «tempo» un po' più scuro, senza sottolineatura (non è un link). Col mouse sopra il righello si accende di giallo, tacca dopo tacca */
 .ih-tempo { color: #000; cursor: default; }
-.ih-frase { color: #8a8a8a; }
+.ih-frase { color: #767676; } /* il grigio più chiaro che resta leggibile (contrasto 4.5:1 sul bianco) */
 .ih-scala { transition: border-color 400ms; }
 .indice-home:has(.ih-tempo:hover) .ih-scala { border-bottom-color: var(--giallo); }
 .indice-home:has(.ih-tempo:hover) .ih-tacca { background: var(--giallo); transition-delay: calc(var(--ordine) * 14ms); }
