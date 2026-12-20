@@ -65,7 +65,7 @@
     versoScheda = false;
   });
 
-  // Home, indice dei nomi: il nome sotto il mouse (o col fuoco) mostra la sua foto a colori sullo sfondo.
+  // Home, indice dei nomi: il nome sotto il mouse (o col fuoco) mostra un piccolo provino della sua foto accanto.
   // Senza mouse (telefono, tablet) e su schermi stretti restano solo i nomi, senza foto.
   function indiceHome() {
     const sezione = document.querySelector('.indice-home');
@@ -91,7 +91,6 @@
       pre.onload = () => {
         if (n !== richiesta) return;
         dietro.src = a.dataset.img;
-        // In home tutte le foto riempiono lo sfondo, anche le più piccole (scelta dello studio: sullo sfondo la sgranatura non si nota)
         dietro.classList.add('is-visibile');
         strati[davanti].classList.remove('is-visibile');
         davanti = 1 - davanti;
@@ -99,6 +98,22 @@
       };
       pre.src = a.dataset.img;
     };
+    // Il provino segue il mouse, in basso a destra del puntatore; vicino ai bordi si sposta dall'altra parte
+    let mx = -999; let my = -999; let inCoda = false;
+    const posa = () => {
+      inCoda = false;
+      const w = sfondo.offsetWidth; const h = sfondo.offsetHeight;
+      let x = mx + 28; let y = my + 28;
+      if (x + w > window.innerWidth - 12) x = mx - w - 28;
+      if (y + h > window.innerHeight - 12) y = my - h - 28;
+      sfondo.style.setProperty('--px', Math.round(x) + 'px');
+      sfondo.style.setProperty('--py', Math.round(y) + 'px');
+    };
+    sezione.addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (!inCoda) { inCoda = true; requestAnimationFrame(posa); }
+    });
+
     const nascondi = () => {
       clearTimeout(chiudi);
       chiudi = setTimeout(() => {
@@ -137,7 +152,10 @@
     nomi.forEach((a) => {
       a.addEventListener('click', () => { versoScheda = true; });
       a.addEventListener('mouseenter', () => mostra(a));
-      a.addEventListener('focus', () => mostra(a));
+      a.addEventListener('focus', () => {
+        // con la tastiera non c'è il mouse: il provino si posa accanto al nome
+        const r = a.getBoundingClientRect(); mx = r.right; my = r.top; posa(); mostra(a);
+      });
       a.addEventListener('blur', nascondi);
     });
     sezione.querySelector('.ih-nomi').addEventListener('mouseleave', nascondi);
