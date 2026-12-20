@@ -471,7 +471,7 @@
 })();
 
 // Contatti: del profilo si vedono il nome e il primo paragrafo; il resto si apre cliccando sul nome
-// (sottolineato in giallo, con la freccia) o quando compare il ritratto. Senza script il testo resta tutto visibile.
+// (sottolineato in giallo, con la freccia) o sulla foto. Senza script il testo resta tutto visibile.
 (function () {
   const testo = document.querySelector('.bio-testo');
   const titolo = testo && testo.querySelector('h4');
@@ -536,7 +536,6 @@
     else { pausa = 0; apriProfilo(true); }
   });
   if (ritratto) {
-    ritratto.addEventListener('mouseenter', () => apriProfilo(false));
     ritratto.addEventListener('click', () => apriProfilo(false));
   }
   testo.appendChild(chiudi);
