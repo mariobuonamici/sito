@@ -375,8 +375,8 @@
     };
 
     const PROGETTI = {
-      num: '', esito: '24 progetti, 2001–2021', ente: 'Enti pubblici, imprese e privati',
-      luogo: 'Pisa, Lucca e provincia', anno: '2001–2021', gruppo: 'Scuole, riuso, residenze, spazi pubblici, interni', vinto: false,
+      num: '', esito: '25 progetti, 2001–2026', ente: 'Enti pubblici, imprese e privati',
+      luogo: 'Pisa, Lucca e provincia', anno: '2001–2026', gruppo: 'Scuole, riuso, residenze, spazi pubblici, interni', vinto: false,
       disegno: '', lab: { esito: 'Progetti', ente: 'Clienti', luogo: 'Luoghi', anno: 'Anni', gruppo: 'Temi' }
     };
 
