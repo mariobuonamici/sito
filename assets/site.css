@@ -327,9 +327,9 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .albo-tabella tbody tr:focus-visible { box-shadow: inset 0 0 0 2px var(--inchiostro); }
 .albo-tabella th a { text-decoration-color: var(--filo); }
 .albo-tabella th a:hover { text-decoration-color: currentColor; }
-.e-vinto { color: var(--rosso); font-weight: 700; }
-.e-menzione { color: var(--rosso); font-weight: 700; }
-.e-piazzato { color: var(--rosso); font-weight: 700; }
+.e-vinto { color: var(--rosso); font-weight: 400; }
+.e-menzione { color: var(--rosso); font-weight: 400; }
+.e-piazzato { color: var(--rosso); font-weight: 400; }
 .e-part { color: var(--inchiostro-2); font-size: 13px; }
 .albo-tabella tbody tr:hover .e-vinto { color: var(--inchiostro); }
 
