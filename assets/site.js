@@ -77,15 +77,14 @@
 
     // Telefono e tablet: la home resta solo testo, nessuna foto di sfondo
     const soloTesto = window.matchMedia('(max-width: 767px), (hover: none)');
-    // senzaFoto: dalle tacche del righello si accende solo il nome, la foto non compare
-    const mostra = (a, senzaFoto = false) => {
+    const mostra = (a) => {
       if (soloTesto.matches) return;
       clearTimeout(chiudi);
       if (attivo) attivo.classList.remove('is-attivo');
       attivo = a; a.classList.add('is-attivo');
       sezione.classList.add('is-scelta');
       posa(a);
-      if (!a.dataset.img || senzaFoto) { richiesta++; sezione.classList.remove('is-foto'); return; }
+      if (!a.dataset.img) { richiesta++; sezione.classList.remove('is-foto'); return; }
       const n = ++richiesta;
       const dietro = strati[1 - davanti];
       const pre = new Image();
@@ -130,13 +129,13 @@
       a.addEventListener('blur', () => accendi(null));
     });
     sezione.querySelector('.ih-nomi').addEventListener('mouseleave', () => accendi(null));
-    // e al contrario: la tacca sotto il mouse accende solo il suo nome; col click apre la scheda
+    // e al contrario: la tacca sotto il mouse accende il suo nome e il provino tondo; col click apre la scheda
     const perK = new Map(nomi.map((a) => [a.dataset.k, a]));
     tacche.forEach((t, k) => {
       const a = perK.get(k);
       if (!a) return;
       t.title = a.firstChild.textContent + ', ' + (a.querySelector('sup') ? a.querySelector('sup').textContent : '');
-      t.addEventListener('mouseenter', () => { accendi(a); mostra(a, true); });
+      t.addEventListener('mouseenter', () => { accendi(a); mostra(a); });
       t.addEventListener('click', () => { versoScheda = true; window.location.href = a.href; });
     });
     sezione.querySelector('.ih-scala').addEventListener('mouseleave', () => { accendi(null); nascondi(); });
