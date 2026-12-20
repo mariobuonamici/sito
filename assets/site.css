@@ -897,3 +897,8 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 @media (max-width: 767px) { .ih-scala { height: 56px; } .ih-anno { font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { .ih-tacca { animation: none; } }
 
+/* Le tacche si possono puntare col mouse: area sensibile più larga della tacca */
+.ih-tacca { cursor: pointer; }
+.ih-tacca::after { content: ""; position: absolute; left: 50%; top: -2px; width: 14px; height: 10px; transform: translateX(-50%); }
+@media (hover: none) { .ih-tacca { cursor: default; pointer-events: none; } }
+

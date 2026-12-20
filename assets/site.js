@@ -122,6 +122,16 @@
       a.addEventListener('blur', () => accendi(null));
     });
     sezione.querySelector('.ih-nomi').addEventListener('mouseleave', () => accendi(null));
+    // e al contrario: la tacca sotto il mouse accende il suo nome (e la foto); col click apre la scheda
+    const perK = new Map(nomi.map((a) => [a.dataset.k, a]));
+    tacche.forEach((t, k) => {
+      const a = perK.get(k);
+      if (!a) return;
+      t.title = a.firstChild.textContent + ', ' + (a.querySelector('sup') ? a.querySelector('sup').textContent : '');
+      t.addEventListener('mouseenter', () => { accendi(a); mostra(a); });
+      t.addEventListener('click', () => { versoScheda = true; window.location.href = a.href; });
+    });
+    sezione.querySelector('.ih-scala').addEventListener('mouseleave', () => { accendi(null); nascondi(); });
 
     nomi.forEach((a) => {
       a.addEventListener('click', () => { versoScheda = true; });
