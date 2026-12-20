@@ -956,3 +956,10 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .albo-tabella th a span { text-decoration-thickness: 1px; transition: text-decoration-color 160ms var(--esce); }
 .albo-tabella tbody tr:hover th a span, .albo-tabella tbody tr:focus-within th a span { text-decoration-color: var(--giallo); text-decoration-thickness: 3px; }
 .albo-tabella tbody tr:hover .e-vinto { color: var(--rosso); }
+
+/* Copertina verticale (es. Museo del territorio): riempie il riquadro d'apertura e si vede la parte bassa, con l'ingresso */
+@media (min-width: 768px) {
+  .apertura--verticale .tavola-media { position: relative; }
+  .apertura--verticale .tavola-media .apri { position: absolute; inset: 0; height: auto; }
+  .apertura--verticale .tavola-media img { object-position: 50% 72%; }
+}
