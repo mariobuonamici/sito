@@ -922,3 +922,15 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
   .rel-apri:hover, .rel-apri:focus-visible { background: var(--giallo); }
 }
 
+
+/* Progetti e Concorsi: commutatore Immagini / Elenco */
+.altre-griglia[hidden], .albo-scorri[hidden] { display: none; }
+.albo-viste { display: flex; gap: 22px; align-items: baseline; }
+.albo-viste button {
+  font-family: var(--font-tec); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #767676; background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  padding: 6px 0; cursor: pointer; transition: color 160ms var(--esce), border-color 160ms var(--esce);
+}
+.albo-viste button:hover { color: var(--inchiostro); }
+.albo-viste button[aria-pressed="true"] { color: var(--inchiostro); border-bottom-color: var(--inchiostro); cursor: default; }
+.albo-viste button:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: 3px; }

@@ -428,3 +428,38 @@
     });
   }
 })();
+
+// Progetti e Concorsi: gli stessi lavori in due viste, Immagini (griglia) o Elenco (tabella con committente ed esito).
+// Si vede una vista alla volta; la scelta resta finché si naviga nel sito. Senza script si vedono entrambe.
+(() => {
+  document.querySelectorAll('.albo-testa').forEach((testa) => {
+    const sezione = testa.parentElement;
+    const griglia = sezione.querySelector(':scope > .altre-griglia');
+    const elenco = sezione.querySelector(':scope > .albo-scorri');
+    if (!griglia || !elenco) return;
+    const chiave = 'vista-' + location.pathname;
+    let salvata = null;
+    try { salvata = sessionStorage.getItem(chiave); } catch (e) { /* niente memoria: si parte dalle immagini */ }
+    const viste = document.createElement('div');
+    viste.className = 'albo-viste';
+    viste.setAttribute('role', 'group');
+    viste.setAttribute('aria-label', 'Modo di vedere i lavori');
+    const bottoni = [['immagini', 'Immagini'], ['elenco', 'Elenco']].map(([v, testo]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.vista = v;
+      b.textContent = testo;
+      viste.append(b);
+      return b;
+    });
+    const scegli = (v) => {
+      griglia.hidden = v !== 'immagini';
+      elenco.hidden = v !== 'elenco';
+      bottoni.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === v)));
+      try { sessionStorage.setItem(chiave, v); } catch (e) { /* ignora */ }
+    };
+    bottoni.forEach((b) => b.addEventListener('click', () => scegli(b.dataset.vista)));
+    testa.append(viste);
+    scegli(salvata === 'elenco' ? 'elenco' : 'immagini');
+  });
+})();
