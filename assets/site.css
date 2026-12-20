@@ -941,3 +941,9 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 /* Icone del commutatore: quadrati per le immagini, righe per l'elenco */
 .albo-viste button { display: inline-flex; align-items: center; gap: 8px; }
 .albo-icona { flex: none; fill: currentColor; transform: translateY(-0.5px); }
+
+/* Vista Elenco: le anteprime come nella griglia, in bianco e nero; si colorano sulla riga sotto il mouse */
+.albo-mini { filter: grayscale(1); transition: filter 400ms var(--esce); }
+.albo-tabella tbody tr:hover .albo-mini, .albo-tabella tbody tr:focus-within .albo-mini { filter: none; }
+@media (hover: none) { .albo-mini { filter: none; } }
+@media (prefers-reduced-motion: reduce) { .albo-mini { transition: none; } }
