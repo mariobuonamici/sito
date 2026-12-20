@@ -872,3 +872,6 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
   .altre-griglia figcaption { font-size: 0; }
   .altre-griglia figcaption b { margin-bottom: 0; }
 }
+
+/* Telefono e tablet (senza mouse): home solo con i nomi */
+@media (hover: none) { .ih-sfondo { display: none; } }

@@ -66,7 +66,7 @@
   });
 
   // Home, indice dei nomi: il nome sotto il mouse (o col fuoco) mostra la sua foto a colori sullo sfondo.
-  // Senza mouse (tablet) le foto si alternano da sole ogni 3 secondi; sul telefono restano solo i nomi.
+  // Senza mouse (telefono, tablet) e su schermi stretti restano solo i nomi, senza foto.
   function indiceHome() {
     const sezione = document.querySelector('.indice-home');
     // I due strati per la dissolvenza si creano qui: nella pagina non restano immagini vuote
@@ -75,10 +75,10 @@
     const nomi = [...sezione.querySelectorAll('.ih-nomi a')];
     let davanti = 0; let attivo = null; let chiudi = null; let richiesta = 0;
 
-    // Sul telefono la home resta solo testo: nessuna foto di sfondo
-    const telefono = window.matchMedia('(max-width: 767px)');
+    // Telefono e tablet: la home resta solo testo, nessuna foto di sfondo
+    const soloTesto = window.matchMedia('(max-width: 767px), (hover: none)');
     const mostra = (a) => {
-      if (telefono.matches) return;
+      if (soloTesto.matches) return;
       clearTimeout(chiudi);
       if (attivo) attivo.classList.remove('is-attivo');
       attivo = a; a.classList.add('is-attivo');
@@ -116,16 +116,6 @@
     });
     sezione.querySelector('.ih-nomi').addEventListener('mouseleave', nascondi);
 
-    // Senza mouse: giro automatico tra i nomi che hanno una foto
-    const senzaMouse = window.matchMedia('(hover: none)').matches;
-    const ridottoMoto = ridotto.matches;
-    if (senzaMouse && !ridottoMoto) {
-      const conFoto = nomi.filter((a) => a.dataset.img);
-      let i = 0;
-      const giro = () => { if (!document.hidden) { mostra(conFoto[i]); i = (i + 1) % conFoto.length; } };
-      giro();
-      setInterval(giro, 3000);
-    }
   }
 
   // Home: una tavola alla volta, dissolvenza lenta, pausa e scelta diretta
