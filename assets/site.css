@@ -990,3 +990,8 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 /* Home: nomi più grandi, da manifesto */
 @media (min-width: 768px) { .ih-nomi { font-size: clamp(30px, 3.7vw, 72px); line-height: 1.06; letter-spacing: -0.022em; } }
 .ih-nomi sup { font-size: 0.26em; vertical-align: 1.9em; }
+
+/* Menu: la pagina corrente sottolineata in giallo (2 px), come la vista scelta del commutatore; al passaggio una linea gialla più leggera */
+.nav a { border-bottom-width: 2px; }
+.nav a[aria-current="page"] { border-bottom-color: var(--giallo); }
+.nav a:not([aria-current="page"]):hover { border-bottom-color: transparent; background: linear-gradient(var(--giallo), var(--giallo)) left bottom / 100% 1px no-repeat; }
