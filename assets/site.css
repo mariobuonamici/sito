@@ -902,3 +902,6 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .ih-frase { font-size: clamp(16px, 1.45vw, 21px); letter-spacing: 0.12em; }
 @media (max-width: 767px) { .ih-frase { font-size: 14px; letter-spacing: 0.1em; } }
 .ih-tempo { color: var(--inchiostro); text-decoration: underline; text-decoration-color: var(--giallo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* Il provino tondo ha un anello giallo attaccato alla foto: lo stesso giallo della tacca accesa e di «tempo» */
+.ih-sfondo { box-shadow: 0 0 0 3px var(--giallo); }
