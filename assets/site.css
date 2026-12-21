@@ -753,7 +753,7 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .bio-corpo { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 32px; padding-top: 20px; }
 .bio-foto { width: 140px; height: auto; filter: grayscale(1); }
 .bio-testo { display: flex; flex-direction: column; gap: 12px; max-width: 44em; }
-.bio-testo h4 { margin: 0; font-family: var(--font-tit); font-size: 19px; font-weight: 400; line-height: 1.15; }
+.bio-testo h4 { margin: 0; font-family: var(--font-tit); font-size: 24px; font-weight: 400; line-height: 1.15; }
 .bio-testo p { font-size: 16px; line-height: 1.6; color: var(--inchiostro); }
 @media (max-width: 1023px) {
   .bio-corpo { grid-template-columns: 1fr; gap: 18px; }
@@ -1000,17 +1000,20 @@ img[src*="marene-0"] { filter: brightness(1.065); }            /* fondo misurato
 .bio-nome {
   display: inline; padding: 0; margin: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left;
 }
-.bio-nome-testo { text-decoration: underline; text-decoration-color: var(--giallo); text-decoration-thickness: 3px; text-underline-offset: 5px; transition: text-decoration-color 300ms; }
-.bio-freccia { display: inline-block; margin-left: 4px; font-family: var(--font-tec); font-size: 0.8em; color: var(--inchiostro-2); transition: transform 300ms; }
-.bio-nome:hover .bio-nome-testo, .bio-nome:focus-visible .bio-nome-testo { text-decoration-color: var(--inchiostro); }
+.bio-nome-testo { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 5px; transition: text-decoration-color 300ms; }
+.bio-freccia { display: inline-block; margin-left: 4px; font-family: var(--font-tec); font-size: 0.8em; color: var(--inchiostro-2); transition: transform 300ms, color 300ms; }
+/* Come i titoli negli elenchi di Progetti e Concorsi: la sottolineatura gialla compare col mouse; la freccia dice che si apre */
+.bio-nome:hover .bio-nome-testo, .bio-nome:focus-visible .bio-nome-testo { text-decoration-color: var(--giallo); }
+.bio-nome:hover .bio-freccia, .bio-nome:focus-visible .bio-freccia { color: var(--inchiostro); }
 .bio-nome:hover .bio-freccia { transform: translateY(2px); }
 .bio-nome[aria-expanded="true"]:hover .bio-freccia { transform: translateY(-2px); }
 .bio-nome:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .bio-chiudi:not([hidden]) {
   display: inline-flex; gap: 8px; align-items: center; width: fit-content; justify-self: start; align-self: start; margin: 6px 0 0; padding: 6px 0;
   font-family: var(--font-tec); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--inchiostro-2); background: none; border: 0; border-bottom: 2px solid var(--giallo); border-radius: 0; cursor: pointer;
+  color: var(--inchiostro-2); background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; cursor: pointer;
 }
-.bio-chiudi:hover, .bio-chiudi:focus-visible { color: var(--inchiostro); border-bottom-color: var(--inchiostro); }
+.bio-chiudi { transition: color 300ms, border-color 300ms; }
+.bio-chiudi:hover, .bio-chiudi:focus-visible { color: var(--inchiostro); border-bottom-color: var(--giallo); }
 .bio-resto:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { .bio-testo .bio-resto { animation: none; } }
